@@ -3,6 +3,7 @@ import axios from "axios";
 import React from "react";
 
 function index({ recipe }) {
+
   return (
     <div>
       <RecipeDetails {...recipe} />
@@ -21,7 +22,7 @@ export async function getStaticPaths() {
 
 export async function getStaticProps(context) {
   const { params } = context;
-  const res = await axios.get(`https://dummyjson.com/recipes/${params.id}`);
+  const res = await axios.get(`http://localhost:3000/api/recipes/${params.id}`);
   return {
     props: {
       recipe: res.data,

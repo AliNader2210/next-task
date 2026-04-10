@@ -5,7 +5,7 @@ import React from "react";
 function index({ recipes }) {
   return (
     <div>
-      <RecipesComponent {...recipes} />
+      <RecipesComponent recipes={recipes} />
     </div>
   );
 }
@@ -13,7 +13,7 @@ function index({ recipes }) {
 export default index;
 
 export async function getStaticProps() {
-  const res = await axios.get("https://dummyjson.com/recipes");
+  const res = await axios.get("http://localhost:3000/api/recipes");
   return {
     props: {
       recipes: res.data,
